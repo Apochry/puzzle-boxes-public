@@ -8,7 +8,7 @@ Four mechanical puzzle games built with Blender and Three.js, plus the [shared w
 
 ## Play locally
 
-If you already have the project folder, open a terminal there. Otherwise sign in to Git with access to this private repository and run these commands.
+If you already have the project folder, open a terminal there. Otherwise, install Git and run these commands to download the project.
 
 ```sh
 git clone https://github.com/Apochry/puzzle-boxes-public.git
