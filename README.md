@@ -1,6 +1,6 @@
 # Puzzle Boxes
 
-This is the complete source for Glasswing, Nacre, Vesper and Rime and their shared website. It corresponds to public release 5 on [the cabinet site](https://glasswing-cabinet.ariustir2.chatgpt.site/).
+This is the complete source for Glasswing, Nacre, Vesper, Rime and Ember and their shared website. The first four correspond to public release 5 on [the cabinet site](https://glasswing-cabinet.ariustir2.chatgpt.site/).
 
 The game logic, hint scripts, Blender models and tests contain spoilers.
 
@@ -22,8 +22,9 @@ Open [the local cabinet](http://127.0.0.1:8075/) in a browser with WebGL 2. The 
 | [Games/Nacre](Games/Nacre/) | The Tide Clock |
 | [Games/Vesper](Games/Vesper/) | Palace of the Sunbird, with static and animated Blender scenes |
 | [Games/Rime](Games/Rime/) | The Winter Garden, including the rebuilt stag |
+| [Games/Ember](Games/Ember/) | The Autumn Lantern |
 | [Website/src](Website/src/) | Homepage, launcher, shared controls, game list, font and cover art |
-| [Website/dist](Website/dist/) | Ready-to-serve files for the four games |
+| [Website/dist](Website/dist/) | Ready-to-serve files for the five games |
 | [build.cjs](build.cjs) | Shared build for the site and offline editions |
 | [Licenses](Licenses/) | Notices for Three.js, Cinzel and EB Garamond |
 
@@ -31,13 +32,13 @@ Each game has a packed Blender project and a **Source** folder. The entry point 
 
 - **stage.html** contains the game’s markup and styles. The shared build fills in the fonts and shared control styles. Keep the placeholder comments in place.
 - **engine.js** handles rendering. **sound.js** handles audio.
-- **logic.mjs** holds the rules in Nacre, Vesper and Rime. Glasswing uses **rules.js**.
+- **logic.mjs** holds the rules in Nacre, Vesper, Rime and Ember. Glasswing uses **rules.js**.
 - **forge.py** runs the Blender modelling scripts. **case.bin** is the exported model used by the browser.
 - **Website/src/index.html** contains the chooser and one insertion point per game. **choose.js** handles links and saved-game detection. **games.json** maps each game to its web assets.
 
 ## Rebuild and test
 
-Use Node.js 22.12 or newer and npm. Run the following in the top-level folder. The four games share a single dependency lockfile.
+Use Node.js 22.12 or newer and npm. Run the following in the top-level folder. The games share a single dependency lockfile.
 
 ```sh
 npm ci
@@ -45,7 +46,7 @@ npm test
 npm run verify
 ```
 
-The tests generate local test data in the game folders. Verification rebuilds in memory and checks all 21 files against the current **Website/dist**. Run it before editing if you want to check the original release.
+The tests generate local test data in the game folders. Verification rebuilds in memory and checks all 25 files against the current **Website/dist**. Run it before editing if you want to check the original release.
 
 | Command | Result |
 | --- | --- |

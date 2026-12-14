@@ -72,7 +72,7 @@ for (const game of games) {
   let spec=JSON.stringify(assets)
   if (['Glasswing','Nacre'].includes(name)) spec=spec.replace(/"(room|modelURL)":/g,'$1:')
   let bundle='const ASSETS='+spec+';\n'+code
-  if (name==='Rime') bundle+='\n\n\n/*\n'+licenses+'\n*/'
+  if (['Rime','Ember'].includes(name)) bundle+='\n\n\n/*\n'+licenses+'\n*/'
   else bundle=bundle.replaceAll('\n','\r\n')
   emit(script,bundle)
   const slot='<!-- '+name.toLowerCase()+' -->'

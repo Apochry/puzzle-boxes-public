@@ -23,5 +23,11 @@
     "script": "rime.js",
     "model": "rime.bin",
     "room": "winter.png"
+  },
+  {
+    "name": "Ember",
+    "script": "ember.js",
+    "model": "ember.bin",
+    "room": "autumn.png"
   }
 ]

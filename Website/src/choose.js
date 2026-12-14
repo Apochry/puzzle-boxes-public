@@ -3,7 +3,8 @@
   glasswing:{title:'Glasswing',file:'cabinet.js',model:'case.bin',room:'room.png',key:'glasswing.cabinet.1'},
   nacre:{title:'Nacre',file:'tide.js',model:'tide.bin',room:'sea.png',key:'nacreMoonrise.session'},
   vesper:{title:'Vesper',file:'vesper.js',model:'sunbird.bin',room:'palace.png',key:'vesper.sunbird.session'},
-  rime:{title:'Rime',file:'rime.js',model:'rime.bin',room:'winter.png',key:'rime.alpine.session'}
+  rime:{title:'Rime',file:'rime.js',model:'rime.bin',room:'winter.png',key:'rime.alpine.session'},
+  ember:{title:'Ember',file:'ember.js',model:'ember.bin',room:'autumn.png',key:'ember.lantern.session'}
  }
  const gameFor=url=>new URL(url,location.href).searchParams.get('box')
  const cards=document.querySelectorAll('.box')
