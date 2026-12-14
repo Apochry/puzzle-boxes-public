@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Glasswing",
+    "script": "cabinet.js",
+    "model": "case.bin",
+    "room": "room.png"
+  },
+  {
+    "name": "Nacre",
+    "script": "tide.js",
+    "model": "tide.bin",
+    "room": "sea.png"
+  },
+  {
+    "name": "Vesper",
+    "script": "vesper.js",
+    "model": "sunbird.bin",
+    "room": "palace.png",
+    "dawn": "dawn.png"
+  },
+  {
+    "name": "Rime",
+    "script": "rime.js",
+    "model": "rime.bin",
+    "room": "winter.png"
+  }
+]

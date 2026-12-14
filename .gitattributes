@@ -1,0 +1,8 @@
+# Preserve the source and published site byte for byte across platforms.
+* -text
+*.bin binary
+*.blend binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.webp binary

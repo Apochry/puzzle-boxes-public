@@ -1,0 +1,104 @@
+<style>/*fonts*/
+:root{--ink:#090f0f;--paper:#f5dfb5;--g:#d3a868;--muted:#cebd99;--line:#cb9f5f87;--j:#a5efd6}
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{background:#07111d;color:var(--paper);margin:0;overflow:hidden;font:20px/1.28 eb-garamond,Georgia,serif}
+#world,#title,.overlay,#veil{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#world{cursor:grab;outline:none}#world:active{cursor:grabbing}
+button{color:inherit;cursor:pointer;outline:none;background:none;border:0;font:inherit;transition:color .2s,opacity .25s,background .25s,border-color .24s}
+button:hover,button:focus-visible{color:white;border-color:#f3d699}
+button:focus-visible{outline:1px solid var(--paper);outline-offset:4px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+#title{background:linear-gradient(90deg,#030810ed,#030817a8 24%,transparent 57%);display:flex;align-items:center;justify-content:center;padding-right:52%;text-align:center}
+#title.out{transition:opacity .56s;opacity:0;pointer-events:none}
+h1,h2,h3,.action,.small,.sub{font:400 1em cinzel,serif;text-transform:uppercase}
+h1{font-size:min(6.27vw,11.8vh);letter-spacing:.165em;text-indent:.165em;margin:14px auto 0;line-height:1.2;text-shadow:0 3px 21px #000,0 0 50px #000}
+h1 span{background:linear-gradient(#bf9250,#fff3c8 42%,#e2b979 75%,#94704a);background-clip:text;color:transparent;filter:drop-shadow(0 3px 8px black);text-shadow:none}
+.flourish{width:min(23vw,38vh);margin:auto;color:#eac081;filter:drop-shadow(0 2px 8px #000)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--g),transparent);position:relative;margin:19px auto;width:80%}
+.rule:after{content:'';position:absolute;left:50%;top:50%;height:6px;width:6px;border:1px solid var(--g);background:#193932;transform:translate(-50%,-50%) rotate(45deg)}
+.sub{font-size:clamp(10px,1.03vw,18px);letter-spacing:.34em;text-indent:.34em;color:#dfc599;text-shadow:0 2px 8px black}
+.action{padding:13px 29px;letter-spacing:.21em;text-indent:.21em;min-width:173px;border:1px solid var(--line);outline:1px solid #ba9a5a55;outline-offset:4px;background:linear-gradient(#1e364fea,#0b182cee);font-size:15px}
+.action:hover{background:#314c63}
+#start{margin-top:clamp(38px,8vh,100px)}
+#intro{font-style:italic;font-size:17px;color:#dbcaaa;margin:27px auto 0;text-shadow:0 1px 5px black;opacity:.88}
+.round{width:43px;height:43px;border-radius:50%;padding:9px;border:1px solid var(--line);background:#061128c3;color:#efcf99;display:grid;place-items:center;box-shadow:0 2px 14px #0003}
+.round svg{width:100%;height:100%}.round:hover{background:#182e28ef}
+.corner{position:fixed;left:max(env(safe-area-inset-left),2.1vw);opacity:.76}
+.corner:hover{opacity:1}
+#pause{top:3.1vh}#ask{bottom:3.1vh;font:23px Georgia;padding:6px}
+#items{position:fixed;right:2.05vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.item{height:clamp(45px,10vh,77px);width:clamp(41px,8vh,61px);display:grid;place-items:center;color:#ebc184;background:radial-gradient(ellipse,#24413ee0,#0c1516e3);border:1px solid var(--line);border-radius:46% / 31%;box-shadow:0 4px 20px #0005;padding:5px}
+.item svg{width:100%;height:100%;max-height:63px;filter:drop-shadow(0 2px 2px black)}.item.active{outline:1px solid var(--j);outline-offset:3px;background:radial-gradient(#427463,#0c302e);border-color:#fff5b9;color:#ffdf9c}
+.item.active:before{content:'';width:7px;height:7px;background:var(--j);transform:rotate(45deg);position:absolute;left:-15px}
+#back{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);width:51px;height:51px}
+#nudge{position:fixed;bottom:4vh;left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;font-style:italic;color:#fff4d8;filter:drop-shadow(0 1px 5px #000);background:radial-gradient(ellipse closest-side,#061916da,transparent);padding:20px 43px;transition:opacity .6s;opacity:0}
+#clue{position:fixed;bottom:3.05vh;left:calc(2.1vw + 58px);width:min(555px,75vw);display:flex;align-items:center;gap:9px;background:#09162af5;border-block:1px solid var(--line);box-shadow:0 7px 20px #0007;padding:14px 16px;font-size:clamp(16px,1.48vw,23px)}
+#clue button{font-size:22px;color:#f2c481}#words{flex:1}
+.overlay{display:grid;place-items:center;background:#030919d4;backdrop-filter:blur(9px);overflow:auto;touch-action:auto;z-index:6}
+.panel{background:linear-gradient(140deg,#152638f7,#091125f7);border:1px solid var(--line);outline:1px solid #c2ab6955;outline-offset:-8px;box-shadow:0 30px 100px #000b;width:min(92vw,480px);margin:25px auto;text-align:center;padding:34px clamp(22px,4vw,47px) 28px}
+h2{font-size:27px;letter-spacing:.14em;text-indent:.14em;margin:4px auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:39px;color:#e8d3ad;font-size:19px}
+.row em{color:var(--j)}.row input{width:44%;accent-color:#d8ae71}
+.row button,.small{font-size:13px;padding:8px 2px;letter-spacing:.125em;font-family:cinzel,serif;color:var(--j)}
+.group{display:flex;justify-content:space-between;gap:4px;margin:20px auto 0}
+#controls .row{color:var(--paper);font-size:18px}
+#veil{display:grid;place-items:center;background:radial-gradient(#17314c,#030916 72%);z-index:10;transition:opacity 1s;text-align:center;pointer-events:none}
+#veil div{font:21px cinzel;letter-spacing:.3em;animation:wait 2s ease-in-out infinite alternate}
+@keyframes wait{to{opacity:.4}}
+#end{position:fixed;bottom:7vh;text-align:center;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,#071614e0,transparent 70%);width:75%;opacity:0;transition:opacity 2s;pointer-events:none;text-shadow:0 2px 5px black}
+#end h2{font-size:clamp(27px,3.2vw,56px)}#end.open{opacity:1}
+@media(max-aspect-ratio:11/10){#title{padding:0 0 57vh;align-items:center;background:linear-gradient(#041229dc,transparent 66%)}h1{font-size:min(10vw,8vh)}.flourish{width:min(33vw,20vh)}.rule{margin:10px auto}#start{margin-top:3vh;font-size:12px;padding:8px}#intro{font-size:14px;margin-top:16px}.item{height:51px;width:42px}#items{gap:8px}.corner{left:12px}.round{width:39px;height:39px}#nudge{font-size:16px}}
+@media(max-height:540px){.panel{margin:10px auto;padding-block:14px}.row{min-height:32px;font-size:16px}.rule{margin:11px auto}.group{margin-top:6px}.action{padding:8px 12px}.flourish{width:14vw}#start{margin-top:5vh}#intro{margin-top:15px}.item{height:12vh}#items{gap:7px}}
+#glass{position:fixed;pointer-events:none;transform:translate(-50%,-50%);border:2px solid #e5c987;outline:3px solid #6f4021;box-shadow:inset 0 0 1px 4px #172839,inset 0 0 24px 6px #87fdef6b,0 0 3px 4px #e6ab4d,0 5px 15px 4px #050d1b91;background:radial-gradient(circle at 27% 17%,#bcfaff2b,transparent 26%),#28aac11a;border-radius:50%}
+#glass:after{content:'';position:absolute;inset:-7px;mask:radial-gradient(closest-side,transparent 96%,black 96%,black 98%,transparent 99%);border-radius:50%;background:repeating-conic-gradient(#ffd578 0deg 1deg,transparent 1deg 6deg)}
+#glass:before{content:'';position:absolute;right:11%;top:85%;transform-origin:top center;transform:rotate(-40deg);width:6%;height:31%;border:1px solid #412812;border-radius:25%;background:linear-gradient(#5a3218,#e6bd75 6%,#533022 13%,#c9944e 23%,#3a1811 26%,#66251a 78%,#d6a45c 82%,#462714 96%)}
+#items .item{border-radius:50%;aspect-ratio:1;height:auto;background:radial-gradient(#15314b,#030b1fed);opacity:.91}
+#items .item.active{background:radial-gradient(#176d77,#052735)}
+#nudge{background:radial-gradient(ellipse closest-side,#080f29e3,transparent);text-align:center;white-space:normal;width:min(88vw,540px);bottom:7vh}
+#back{left:calc(100% - 2.1vw - 22px);bottom:3.1vh;width:43px;height:43px}
+#clue{width:min(580px,calc(95vw - 109px))}
+#title .sub{letter-spacing:.37em}#end{bottom:4vh}
+@media(max-aspect-ratio:11/10){#title{padding-bottom:59vh}#start{margin-top:2.4vh;min-width:133px}#intro{display:none}h1{font-size:min(11vw,7.25vh)}#title .sub{font-size:10px}.flourish{width:min(31vw,15vh)}#items{flex-direction:row;top:20px;right:3vw;transform:none}.item{width:43px}#glass:before{display:none}}
+
+.item{touch-action:none;-webkit-touch-callout:none}
+.item svg{pointer-events:none}
+.bench #items,.bench #ask,.bench #pause{display:none}
+#caption{position:fixed;bottom:max(22px,6vh);text-align:center;left:18%;width:64%;font:400 clamp(14px,2.2vh,24px) cinzel,serif;letter-spacing:.22em;color:#eed3a0;text-shadow:0 3px 5px #000;pointer-events:none}
+#caption:before{content:"";display:block;width:134px;height:1px;margin:auto auto 14px;background:linear-gradient(90deg,transparent,#b59462,transparent)}
+
+</style><style>/*controls*/</style>
+<canvas id="world" tabindex="0" aria-label="Nacre. Drag to turn. Click to interact. Scroll to zoom."></canvas>
+<div id="title"><a class="choose" href="./">Choose a box</a><div>
+<svg class="flourish" viewBox="0 0 280 65" aria-hidden="true"><g stroke-width="1"><path d="M98 46a42 42 0 0 1 84 0M107 46a33 33 0 1 1 66 0M117 46a23 23 0 1 1 46 0"/><circle cx="140" cy="37" r="11" fill="currentColor" opacity=".89"/><g id="half"><path d="M6 46h125M24 51h109M86 56h32M61 42q17-5 22-15 11 16 27 15M52 41q17-11 19-16-8 13-15 11-10-2-19 6M42 25h21m-10-5h39M20 32h20"/><path d="M7 38l3 5-3 5-3-5zM35 23l3-2-3-4-3 4zM122 12v-4m7 1-2-6m13 4V1" fill="currentColor"/></g><use href="#half" transform="translate(280,0) scale(-1,1)"/><path d="M123 56h34m-22 5h10"/></g></svg>
+<h1><span>Nacre</span></h1><div class="rule"></div><div class="sub">The Tide Clock</div>
+<button aria-label="Play" id="start" class="action">Begin</button><div id="intro">Drag to turn &nbsp; · &nbsp; Click to examine</div></div></div>
+<div id="glass" hidden></div><div id="hud" hidden>
+<button id="pause" class="round corner" title="Pause  ·  Esc"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2"/></svg></button>
+<button id="ask" class="round corner" title="Hint  ·  H">?</button>
+<div id="items"></div><div id="caption" hidden></div>
+<button id="back" class="round" aria-label="Step back" title="Step back  ·  Right-click" hidden><svg viewBox="0 0 24 24"><path d="M3 11l6-6M3 11l6 6M3 11h12q7 0 5 7"/></svg></button>
+<div id="clue" role="status" hidden><span id="words"></span><button id="more" title="Stronger hint">❯</button><button id="dismiss" title="Close">×</button></div>
+</div>
+<div id="nudge"></div>
+<div id="end"><h2>Nacre</h2><div class="sub">In the same sea</div></div>
+<div id="menu" class="overlay" hidden><div class="panel">
+<section id="prefs"><h2>Nacre</h2><div class="rule"></div>
+<div class="row"><label for="sound">Sound</label><input type="range" id="sound" min="0" max="100"></div>
+<div class="row"><label for="amb">Ambience</label><input type="range" id="amb" min="0" max="100"></div>
+<div class="row"><label for="ex">Brightness</label><input type="range" id="ex" min="32" max="113"></div>
+<div class="row">Detail<button id="quality"></button></div>
+<div class="row">Fullscreen<button id="full"></button></div>
+<div class="rule"></div><button id="resume" class="action">Resume</button>
+<div class="group"><button class="small" id="tutorial">Controls</button><button id="gallery" class="small" hidden>Replay finale</button><button class="small" id="reset">New game</button></div>
+<a class="choose" href="./">Choose a box</a></section>
+<section id="controls" hidden><h2>Handling</h2><div class="rule"></div>
+<div class="row">Turn<em>Drag</em></div><div class="row">Operate<em>Click or drag a part</em></div>
+<div class="row">Pan<em>Shift + drag</em></div><div class="row">Close up<em>Scroll or pinch</em></div><div class="row">Change side<em>Side edges or arrow keys</em></div><div class="row">Step back<em>Top or bottom edge, right-click or Space</em></div>
+<div class="row">Use a part<em>Select it, then its place</em></div>
+<div class="row">Examine a part<em>Hold its icon</em></div>
+<div class="row">Hide controls<em>F</em></div><div class="row">Hint<em>H</em></div>
+<p id="saved"></p><button class="action" id="return">Back</button></section>
+<section id="erase" hidden><h2>Start again?</h2><p>Your current save will be replaced.</p><div class="rule"></div><div class="group"><button id="cancel" class="small">Keep playing</button><button id="restart" class="small">Start again</button></div></section>
+</div></div>
+<div id="veil"><a class="choose" href="./">Choose a box</a><div id="status">Nacre</div></div>
